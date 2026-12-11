@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karthikeyan T — Developer & Founder of hollowboat</title>
+  <meta name="description" content="Websites, cross-device systems, OSINT workstations, and embedded hardware by Karthikeyan T (@kalakkalx), Tamil Nadu, India." />
+  <style>
+    :root {
+      --bg: #070808;
+      --surface: #0e100f;
+      --surface-elevated: #141715;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-bright: rgba(196, 250, 120, 0.42);
+      --text: #f3f2eb;
+      --text-muted: #989b96;
+      --accent: #c4fa78;
+      --accent-dim: rgba(196, 250, 120, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --radius: 20px;
+      --max-w: 1380px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(196, 250, 120, 0.07), transparent 36%),
+        radial-gradient(circle at 12% 72%, rgba(196, 250, 120, 0.04), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      background-position: center top;
+    }
+
+    a, button {
+      color: inherit;
+      text-decoration: none;
+      font: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Floating Glass Dock Header */
+    .topbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, var(--max-w));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(11, 13, 12, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #090a09;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .wrap {
+      width: min(92%, var(--max-w));
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 120px;
+      padding-bottom: 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: stretch;
+      min-height: 100svh;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 0 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(196, 250, 120, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(196, 250, 120, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(196, 250, 120, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(196, 250, 120, 0); }
+    }
+
+    .hero-title {
+      margin: 28px 0 22px;
+      font-size: clamp(46px, 6.4vw, 96px);
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+
+    .hero-title em {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.76em;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      max-width: 48ch;
+      font-size: clamp(16px, 1.25vw, 20px);
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .hero-desc a {
+      color: var(--text);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+      transition: color 0.2s;
+    }
+
+    .hero-desc a:hover {
+      color: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #090a09;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #d7ff9e;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(196, 250, 120, 0.22);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .meta-item strong {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Portrait Card (Photo + Interactive ASCII Canvas) */
+    .portrait-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #0b0c0b;
+      border: 1px solid var(--border);
+      min-height: 520px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portrait-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7,8,8,0.25) 0%, transparent 25%, transparent 68%, rgba(7,8,8,0.92) 100%);
+      z-index: 2;
+    }
+
+    .portrait-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .portrait-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      filter: grayscale(1) contrast(1.16);
+      transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+
+    .portrait-card:hover .portrait-media img {
+      transform: scale(1.02);
+    }
+
+    .portrait-card.ascii-active .portrait-media img {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #asciiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      background: #050605;
+    }
+
+    .portrait-card.ascii-active #asciiCanvas {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .portrait-hud-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hud-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(7, 8, 8, 0.68);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .portrait-hud-bottom {
+      position: relative;
+      z-index: 3;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(12, 14, 13, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .mode-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #080908;
+      font-weight: 700;
+    }
+
+    .ascii-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .portrait-card.ascii-active .ascii-hint {
+      opacity: 1;
+    }
+
+    /* Section Headers */
+    section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.6vw, 66px);
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 1.04;
+    }
+
+    .sec-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Bento Grid for Projects */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(196, 250, 120, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-3px);
+      background: var(--surface-elevated);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+
+    .card-media {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 22px;
+      background: #060706;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.035);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-index {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .card-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: clamp(22px, 2vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #090a09;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #c8cbc5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .inspect-btn {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .inspect-btn:hover {
+      color: var(--text);
+    }
+
+    /* About & Capabilities */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .story-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+    }
+
+    .story-panel .lead {
+      font-size: clamp(20px, 1.8vw, 27px);
+      line-height: 1.45;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .story-panel p {
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .story-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-panel a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(196, 250, 120, 0.4);
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .stack-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stack-card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      position: relative;
+      border-radius: 28px;
+      padding: clamp(32px, 5vw, 64px);
+      background:
+        radial-gradient(circle at 90% 15%, rgba(196, 250, 120, 0.14), transparent 45%),
+        var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .email-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin: 28px 0 36px;
+    }
+
+    .big-email {
+      font-size: clamp(24px, 4.4vw, 62px);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      color: var(--accent);
+      word-break: break-all;
+      transition: opacity 0.2s;
+    }
+
+    .big-email:hover {
+      opacity: 0.85;
+    }
+
+    .copy-pill {
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .copy-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .social-tile {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(7, 8, 8, 0.65);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .social-tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-tile span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .social-tile strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Case Study Modal */
+    dialog {
+      margin: auto;
+      width: min(92vw, 920px);
+      max-height: 88vh;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      background: #0d0f0e;
+      color: var(--text);
+      padding: 0;
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    dialog::backdrop {
+      background: rgba(3, 4, 4, 0.82);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: rgba(13, 15, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body {
+      padding: 26px;
+      overflow-y: auto;
+    }
+
+    .modal-body h3 {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .modal-body p {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-gallery {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .modal-gallery img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 104px;
+        min-height: auto;
+      }
+      .portrait-card {
+        min-height: 440px;
+      }
+      .span-7, .span-5, .span-6, .span-4 {
+        grid-column: span 12;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-meta {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+      .sec-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glass Navigation -->
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-mark">KT</span>
+      <span>Karthikeyan T</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Selected Work</a>
+      <a href="#about">About</a>
+      <a href="#stack">Capabilities</a>
+      <a href="https://github.com/kalakkalx" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Let’s talk ↗</a>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- Hero -->
+    <section class="hero" style="border-top:none;">
+      <div class="hero-left">
+        <div>
+          <div class="status-pill">
+            <span class="pulse"></span>
+            Available for freelance &amp; studio builds
+          </div>
+
+          <h1 class="hero-title">
+            Karthikeyan T
+            <em>Developer &amp; maker</em>
+          </h1>
+
+          <p class="hero-desc">
+            I design and ship fast websites for small businesses through
+            <a href="https://hollowboat.tech" target="_blank" rel="noopener">hollowboat</a>,
+            local-first OSINT &amp; automation software, and tools that bridge my phone, PC, and microcontrollers.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#work">
+              <span>Explore 06 projects</span>
+              <span>↓</span>
+            </a>
+            <button class="btn-secondary" id="heroAsciiBtn" type="button">
+              <span>[ Toggle ASCII Matrix ]</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <span>Base</span>
+            <strong>Erode, Tamil Nadu, IN</strong>
+          </div>
+          <div class="meta-item">
+            <span>Studio</span>
+            <strong>hollowboat.tech</strong>
+          </div>
+          <div class="meta-item">
+            <span>Local Time (IST)</span>
+            <strong id="istClock">--:--:--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Portrait Stage -->
+      <div class="portrait-card" id="portraitCard">
+        <div class="portrait-hud-top">
+          <span class="hud-chip">@kalakkalx</span>
+          <span class="hud-chip" id="renderModeLabel">OPTICAL // RAW</span>
+        </div>
+
+        <div class="portrait-media">
+          <img id="portraitImg" src="assets/me.jpg" alt="Karthikeyan T" crossorigin="anonymous" />
+          <canvas id="asciiCanvas"></canvas>
+        </div>
+
+        <div class="portrait-hud-bottom">
+          <div class="mode-switch" role="group" aria-label="Portrait display mode">
+            <button class="mode-btn active" id="btnPhoto" type="button">Photo</button>
+            <button class="mode-btn" id="btnAscii" type="button">ASCII Scan</button>
+          </div>
+          <span class="ascii-hint">Move cursor across scan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Bento -->
+    <section id="work" class="reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">01 // Engineering &amp; Product</span>
+          <h2>Selected work</h2>
+        </div>
+        <span class="sec-sub">06 shipped systems</span>
+      </div>
+
+      <div class="bento">
+        <!-- Project 01: HomeLink -->
+        <article class="card span-7" data-project="homelink">
+          <div>
+            <div class="card-media">
+              <img src="assets/HomeLink.jpg" alt="HomeLink running across Android phone and Windows laptop" />
+            </div>
+            <div class="card-top">
+              <span class="card-index">PROJECT 01</span>
+              <span class="card-badge">Cross-Device Suite</span>
+            </div>
+            <h3>HomeLink</h3>
+            <p>
+              Built so I could control my Windows laptop at home from my Android phone at college. On local Wi-Fi, I can drag files onto the desktop app, sync clipboard text, mirror screens, or push instant screenshots to my phone. Away from home, Tailscale tunnels battery telemetry and remote commands securely.
+            </p>
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Windows .exe</span>
+              <span class="tag">Local Wi-Fi Drop</span>
+              <span class="tag">Tailscale</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="sec-sub">Device Continuity</span>
+            <button class="card-link" type="button" data-open="homelink">Inspect build ↗</button>
+          </div>
+        </article>
+
+        <!-- Project 02: KeryxOSINT -->
+        <article class="card span-5" data-project="keryx">
+          <div>
+            <div class="card-media">
+              <img src="assets/KeryxOSINT1.jpg" alt="KeryxOSINT progressive reconnaissance dashboard" />
+            </div>
+            <div class="card-top">
+              <span class="card-index">PROJECT 02</span>
+              <span class="card-badge">Intelligence Workstation</span>
+            </div>
+            <h3>KeryxOSINT</h3>
+            <p>
+              A local-first reconnaissance workstation running three progressive stages—Scan, Deep Scan, and Dark Scan—with confidence scoring, rate-limit telemetry, a Ctrl+K searchable investigation vault, and exports in PDF, Markdown, CSV, JSON, and STIX 2.1.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Celery &amp; Redis</span>
+              <span class="tag">SQLite FTS5</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="https://kalakkalx.github.io/KeryxOSINT/" target="_blank" rel="noopener">Live showcase ↗</a>
+            <button class="inspect-btn" type="button" data-open="keryx">View UI screens +</button>
+          </div>
+        </article>
+
+        <!-- Project 03: hollowboat -->
+        <article class="card span-6">
+          <div>
+            <div class="card-top">
+              <span class="card-index">PROJECT 03</span>
+              <span class="card-badge">Independent Studio</span>
+            </div>
+            <h3>hollowboat</h3>
+            <p>
+              My web design and digital engineering studio for small businesses. I handle everything end-to-end—from initial layout architecture and responsive UI systems to mobile testing, SEO structure, and production deployment.
+            </p>
+            <div class="tags">
+              <span class="tag">Web Architecture</span>
+              <span class="tag">UI/UX Systems</span>
+              <span class="tag">Performance</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="sec-sub">hollowboat.tech</span>
+            <a class="card-link" href="https://hollowboat.tech" target="_blank" rel="noopener">Visit studio ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 04: SkillLink -->
+        <article class="card span-6">
+          <div>
+            <div class="card-top">
+              <span class="card-index">PROJECT 04</span>
+              <span class="card-badge">24h Hackathon</span>
+            </div>
+            <h3>SkillLink</h3>
+            <p>
+              A 24-hour hackathon platform built for discovering people nearby who can teach a skill or help get a job done. Verified profiles, peer ratings, and ephemeral real-time chats help users decide who to collaborate with quickly.
+            </p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Firebase Auth</span>
+              <span class="tag">Cloud Firestore</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="sec-sub">Real-time Matching</span>
+            <span class="card-badge">Shipped in 24h</span>
+          </div>
+        </article>
+
+        <!-- Project 05: DeskTap -->
+        <article class="card span-6">
+          <div>
+            <div class="card-top">
+              <span class="card-index">PROJECT 05</span>
+              <span class="card-badge">Acoustic Sensing</span>
+            </div>
+            <h3>DeskTap</h3>
+            <p>
+              Could I turn an ordinary desk into a touch surface without attaching any external hardware? Using only the two built-in microphones on my laptop, DeskTap analyzes arrival-time differences of a tap to estimate which side of the desk was struck.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Dual-Mic DSP</span>
+              <span class="tag">Audio Localization</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="sec-sub">Open Source</span>
+            <a class="card-link" href="https://github.com/kalakkalx/DeskTap" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 06: ESP32 OLED Player -->
+        <article class="card span-6">
+          <div>
+            <div class="card-top">
+              <span class="card-index">PROJECT 06</span>
+              <span class="card-badge">Embedded Hardware</span>
+            </div>
+            <h3>ESP32 OLED Video Player</h3>
+            <p>
+              How much full-motion video fits on a 128 &times; 64 monochrome screen? I wrote a Python frame-packer that compresses each frame into 1,024 raw bytes. An ESP32 streams frames from LittleFS while the host PC stays locked in audio sync.
+            </p>
+            <div class="tags">
+              <span class="tag">ESP32</span>
+              <span class="tag">Python</span>
+              <span class="tag">LittleFS</span>
+              <span class="tag">SH1106 OLED</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="sec-sub">1,024 Bytes / Frame</span>
+            <span class="card-badge">Hardware + Host Sync</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About & Capabilities -->
+    <section id="about" class="reveal">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">02 // Background &amp; Craft</span>
+          <h2>About me</h2>
+        </div>
+        <span class="sec-sub">Karthikeyan T &nbsp;/&nbsp; @kalakkalx</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="story-panel">
+          <p class="lead">
+            Most people call me KK. I’m pursuing a B.Tech in Artificial Intelligence and Data Science at Hindusthan College of Engineering under Anna University, building software out of Tamil Nadu and running <a href="https://hollowboat.tech" target="_blank" rel="noopener">hollowboat</a>.
+          </p>
+          <p>
+            I have a habit of asking what else a device can do with the sensors it already has. My laptop already had two microphones—could they tell where I tapped my desk? That question turned into DeskTap.
+          </p>
+          <p>
+            I’m impatient with repetitive manual workflows and unusually patient with tiny details. I’ve spent hours keeping PC audio locked to the exact millisecond of frames rendered by an ESP32 on a 128 &times; 64 OLED display.
+          </p>
+          <p>
+            Away from terminals and breadboards, I edit videos and VFX. Timing matters there too—a cut that lands squarely on the beat is still one of my favorite things to get right.
+          </p>
+        </div>
+
+        <div class="stack-col" id="stack">
+          <div class="stack-card">
+            <h3>
+              <span>Software, AI &amp; Embedded</span>
+              <span class="card-index">STACK 01</span>
+            </h3>
+            <p>
+              Python for automation, OSINT pipelines, and DSP; JavaScript/HTML5 for responsive web interfaces; Firebase for real-time apps; and ESP32/Arduino microcontrollers for custom clocks, displays, and wireless controllers.
+            </p>
+            <div class="tags" style="margin-bottom:0;">
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Flask / Redis</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">ESP32 / Arduino</span>
+              <span class="tag">LM Studio (Local LLMs)</span>
+              <span class="tag">dHash Deduplication</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3>
+              <span>Offensive &amp; Network Security</span>
+              <span class="card-index">STACK 02</span>
+            </h3>
+            <p>
+              I learn security by auditing my own web apps and local network lab—inspecting HTTP requests, analyzing packet captures, testing traffic behavior, and hardening authentication flows.
+            </p>
+            <div class="tags" style="margin-bottom:0;">
+              <span class="tag">Burp Suite</span>
+              <span class="tag">Wireshark</span>
+              <span class="tag">Bettercap</span>
+              <span class="tag">Hydra (Lab Testing)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="contact-box">
+        <span class="sec-kicker">03 // Initiate Contact</span>
+        <h2>Let’s build something sharp.</h2>
+
+        <div class="email-row">
+          <a class="big-email" href="mailto:devfromasia@gmail.com">devfromasia@gmail.com ↗</a>
+          <button class="copy-pill" id="copyEmailBtn" type="button">Copy address</button>
+        </div>
+
+        <div class="social-grid">
+          <a class="social-tile" href="https://github.com/kalakkalx" target="_blank" rel="noopener">
+            <div>
+              <span>Code &amp; Repos</span>
+              <strong>GitHub</strong>
+            </div>
+            <span>↗</span>
+          </a>
+          <a class="social-tile" href="https://www.linkedin.com/in/kalakkalkarthikeyan/" target="_blank" rel="noopener">
+            <div>
+              <span>Network</span>
+              <strong>LinkedIn</strong>
+            </div>
+            <span>↗</span>
+          </a>
+          <a class="social-tile" href="https://www.instagram.com/kalakkalx/" target="_blank" rel="noopener">
+            <div>
+              <span>Visuals &amp; Edits</span>
+              <strong>Instagram</strong>
+            </div>
+            <span>↗</span>
+          </a>
+          <a class="social-tile" href="https://hollowboat.tech" target="_blank" rel="noopener">
+            <div>
+              <span>Web Studio</span>
+              <strong>hollowboat</strong>
+            </div>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Karthikeyan T (@kalakkalx)</span>
+      <span>Built with zero frameworks — Pure HTML, CSS &amp; Canvas</span>
+      <a href="#top" style="color:var(--accent);">Back to top ↑</a>
+    </footer>
+  </main>
+
+  <!-- Case Study Lightbox Modal -->
+  <dialog id="projectModal">
+    <div class="modal-head">
+      <span class="card-index" id="modalTag">PROJECT INSPECTOR</span>
+      <button class="copy-pill" id="closeModalBtn" type="button">Close [ESC]</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <script>
+    // 1. Live IST Clock
+    const clockEl = document.getElementById("istClock");
+    function updateClock() {
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(new Date());
+      } catch {
+        clockEl.textContent = "IST (UTC+5:30)";
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Card Cursor Spotlight
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. Copy Email Button
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("devfromasia@gmail.com");
+        copyBtn.textContent = "Copied ✓";
+        copyBtn.style.borderColor = "var(--accent)";
+        copyBtn.style.color = "var(--accent)";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy address";
+          copyBtn.style.borderColor = "";
+          copyBtn.style.color = "";
+        }, 2000);
+      } catch {
+        window.location.href = "mailto:devfromasia@gmail.com";
+      }
+    });
+
+    // 4. Case Study Modal
+    const modal = document.getElementById("projectModal");
+    const modalBody = document.getElementById("modalBody");
+    const modalTag = document.getElementById("modalTag");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    const CASE_STUDIES = {
+      homelink: {
+        tag: "PROJECT 01 // CROSS-DEVICE CONTINUITY",
+        html: `
+          <h3>HomeLink — Android &amp; Windows Companion</h3>
+          <p>Designed to eliminate friction between my phone and Windows laptop. On local Wi-Fi, HomeLink provides instant drag-and-drop file transfers, bidirectional clipboard syncing, wireless screen mirroring, and instant screenshot capture pushed straight to Android.</p>
+          <p>When away at college, HomeLink switches seamlessly over Tailscale to monitor laptop battery state, run remote power/desktop controls, and trigger privacy locks.</p>
+          <div class="modal-gallery">
+            <img src="assets/HomeLink.jpg" alt="HomeLink Laptop Control and Android Drop Zone UI" />
+          </div>
+        `
+      },
+      keryx: {
+        tag: "PROJECT 02 // LOCAL-FIRST OSINT WORKSTATION",
+        html: `
+          <h3>KeryxOSINT — Progressive Digital Footprint Recon</h3>
+          <p>Powered by Python, Flask, Celery, Redis, and SQLite FTS5, KeryxOSINT orchestrates a 3-stage reconnaissance pipeline (Scan &rarr; Deep Scan &rarr; Dark Scan) across hundreds of open-source modules with canonical URL deduplication and perceptual image hashing (dHash).</p>
+          <p>Includes live engine rate-limit telemetry, confidence-scored identity cards, a Ctrl+K instant investigation vault, and multi-format exports (PDF, Markdown, CSV, JSON, and STIX 2.1).</p>
+          <div class="modal-gallery">
+            <img src="assets/KeryxOSINT1.jpg" alt="KeryxOSINT Progressive Pipeline View" />
+            <img src="assets/KeryxOSINT2.jpg" alt="KeryxOSINT Grouped Identity Cards and Telemetry" />
+          </div>
+        `
+      }
+    };
+
+    document.querySelectorAll("[data-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const data = CASE_STUDIES[btn.dataset.open];
+        if (!data) return;
+        modalTag.textContent = data.tag;
+        modalBody.innerHTML = data.html;
+        modal.showModal();
+      });
+    });
+
+    closeModalBtn.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    // 5. Scroll Reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // 6. Native High-Contrast Interactive ASCII Portrait Engine
+    const portraitCard = document.getElementById("portraitCard");
+    const portraitImg = document.getElementById("portraitImg");
+    const asciiCanvas = document.getElementById("asciiCanvas");
+    const ctx = asciiCanvas.getContext("2d");
+    const btnPhoto = document.getElementById("btnPhoto");
+    const btnAscii = document.getElementById("btnAscii");
+    const heroAsciiBtn = document.getElementById("heroAsciiBtn");
+    const renderModeLabel = document.getElementById("renderModeLabel");
+
+    const CHARS = "@%#*+=-:. ";
+    const CELL_SIZE = 6;
+    const CONTRAST = 1.48;
+    const REVEAL_DURATION = 4.2;
+
+    const sampleCanvas = document.createElement("canvas");
+    const sampleCtx = sampleCanvas.getContext("2d", { willReadFrequently: true });
+
+    let cols = 0;
+    let rows = 0;
+    let brightnessGrid = null;
+    let asciiEnabled = false;
+    let revealStart = null;
+    let rafId = null;
+    let pointer = { x: -999, y: -999, active: false };
+
+    function buildAsciiGrid() {
+      const rect = portraitCard.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
+
+      asciiCanvas.width = w * dpr;
+      asciiCanvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!portraitImg.complete || !portraitImg.naturalWidth) return;
+
+      cols = Math.max(1, Math.floor(w / CELL_SIZE));
+      rows = Math.max(1, Math.floor(h / CELL_SIZE));
+      sampleCanvas.width = cols;
+      sampleCanvas.height = rows;
+
+      // Match CSS object-fit: cover & object-position: center 26%
+      const imgRatio = portraitImg.naturalWidth / portraitImg.naturalHeight;
+      const boxRatio = cols / rows;
+      let drawW = cols, drawH = rows, offX = 0, offY = 0;
+
+      if (imgRatio > boxRatio) {
+        drawW = rows * imgRatio;
+        offX = (cols - drawW) * 0.5;
+      } else {
+        drawH = cols / imgRatio;
+        offY = (rows - drawH) * 0.26;
+      }
+
+      sampleCtx.clearRect(0, 0, cols, rows);
+      sampleCtx.drawImage(portraitImg, offX, offY, drawW, drawH);
+
+      try {
+        const data = sampleCtx.getImageData(0, 0, cols, rows).data;
+        const grid = new Float32Array(cols * rows);
+        for (let i = 0; i < cols * rows; i++) {
+          const r = data[i * 4];
+          const g = data[i * 4 + 1];
+          const b = data[i * 4 + 2];
+          let lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          lum = (lum - 0.5) * CONTRAST + 0.5;
+          grid[i] = Math.max(0, Math.min(1, lum));
+        }
+        brightnessGrid = grid;
+      } catch {
+        brightnessGrid = null;
+      }
+    }
+
+    function renderAscii(now) {
+      if (!asciiEnabled) return;
+      const rect = portraitCard.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.fillStyle = "#060706";
+      ctx.fillRect(0, 0, w, h);
+
+      if (brightnessGrid && cols > 0 && rows > 0) {
+        if (revealStart === null) revealStart = now;
+        const elapsed = (now - revealStart) * 0.001;
+        const progress = Math.min(1.08, elapsed / REVEAL_DURATION);
+        const t = now * 0.001;
+
+        ctx.font = `700 ${CELL_SIZE}px ${getComputedStyle(document.documentElement).getPropertyValue("--mono")}`;
+        ctx.textBaseline = "top";
+        ctx.textAlign = "left";
+
+        for (let y = 0; y < rows; y++) {
+          const rowNorm = y / rows;
+          for (let x = 0; x < cols; x++) {
+            const lum = brightnessGrid[y * cols + x];
+            if (lum < 0.06) continue;
+
+            const wave = Math.sin(x * 0.16 + y * 0.06) * 0.02 + Math.cos(x * 0.35 - y * 0.1) * 0.012;
+            const dist = progress + wave - rowNorm;
+            if (dist < 0) continue;
+
+            const fade = Math.min(1, dist / 0.05);
+            const shimmer = Math.sin(t * 2.2 + x * 0.2 + y * 0.2) * 0.035;
+
+            let boost = 0;
+            let isHighlighted = false;
+            if (pointer.active) {
+              const px = x * CELL_SIZE;
+              const py = y * CELL_SIZE;
+              const d = Math.hypot(px - pointer.x, py - pointer.y);
+              if (d < 75) {
+                boost = (1 - d / 75) * 0.28;
+                isHighlighted = d < 46;
+              }
+            }
+
+            const finalLum = Math.max(0, Math.min(1, lum + shimmer + boost));
+            const charIdx = Math.min(CHARS.length - 1, Math.floor((1 - finalLum) * (CHARS.length - 1)));
+            const alpha = Math.min(1, finalLum * 1.18) * fade;
+
+            ctx.fillStyle = isHighlighted
+              ? `rgba(196, 250, 120, ${alpha.toFixed(3)})`
+              : `rgba(243, 242, 235, ${alpha.toFixed(3)})`;
+
+            ctx.fillText(CHARS[charIdx], x * CELL_SIZE, y * CELL_SIZE);
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(renderAscii);
+    }
+
+    function setAsciiMode(enable) {
+      asciiEnabled = enable;
+      portraitCard.classList.toggle("ascii-active", enable);
+      btnAscii.classList.toggle("active", enable);
+      btnPhoto.classList.toggle("active", !enable);
+      renderModeLabel.textContent = enable ? "ASCII // LIVE SCAN" : "OPTICAL // RAW";
+
+      if (enable) {
+        revealStart = null;
+        buildAsciiGrid();
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(renderAscii);
+      } else {
+        cancelAnimationFrame(rafId);
+      }
+    }
+
+    btnPhoto.addEventListener("click", () => setAsciiMode(false));
+    btnAscii.addEventListener("click", () => setAsciiMode(true));
+    heroAsciiBtn.addEventListener("click", () => setAsciiMode(!asciiEnabled));
+
+    asciiCanvas.addEventListener("pointermove", (e) => {
+      const rect = asciiCanvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    });
+
+    asciiCanvas.addEventListener("pointerleave", () => {
+      pointer.active = false;
+    });
+
+    portraitImg.addEventListener("load", () => {
+      if (asciiEnabled) buildAsciiGrid();
+    });
+
+    window.addEventListener("resize", () => {
+      if (asciiEnabled) buildAsciiGrid();
+    });
+  </script>
+</body>
+</html>
